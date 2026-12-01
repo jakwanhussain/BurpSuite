@@ -1,0 +1,11 @@
+//Super useful when you don't want to go through thousands of burp  scan requests. This filter shows only unique entries based on response length.//
+if (!requestResponse.hasResponse()) {
+    return false;
+}
+int length = requestResponse.response().toByteArray().length();
+return uniqueLengths.add(length);
+}
+ 
+Set<Integer> uniqueLengths = new HashSet<>();
+ 
+void dummy() {
